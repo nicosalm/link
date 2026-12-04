@@ -1,5 +1,5 @@
 services:
-  app:
+  link:
     build:
       context: .
       args:
