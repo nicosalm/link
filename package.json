@@ -3,6 +3,7 @@
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
+	"packageManager": "pnpm@10.27.0",
 	"scripts": {
 		"dev": "COMMIT_HASH=$(git rev-parse HEAD) vite dev --port 8532",
 		"build": "COMMIT_HASH=$(git rev-parse HEAD) vite build",
@@ -54,6 +55,7 @@
 	"pnpm": {
 		"onlyBuiltDependencies": [
 			"@tailwindcss/oxide",
+			"bcrypt",
 			"better-sqlite3",
 			"esbuild"
 		]
