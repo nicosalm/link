@@ -12,7 +12,7 @@ minimal `docker-compose.yml` exposes port 3000 and mounts a data
 directory for the SQLite file:
 
     services:
-      app:
+      link:
         image: ghcr.io/nicosalm/link:latest
         ports:
           - "${PORT:-3000}:3000"
