@@ -1,15 +1,17 @@
-FROM node:20-alpine AS deps
-RUN npm install -g pnpm@latest
+FROM node:20-alpine AS base
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml .npmrc ./
+COPY package.json ./
+RUN npm install -g "$(node -p "require('./package.json').packageManager")"
+
+FROM base AS deps
+
+COPY pnpm-lock.yaml .npmrc ./
 RUN apk add --no-cache python3 make g++ && \
     pnpm install --frozen-lockfile && \
     apk del python3 make g++
 
-FROM node:20-alpine AS builder
-RUN npm install -g pnpm@latest
-WORKDIR /app
+FROM base AS builder
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
